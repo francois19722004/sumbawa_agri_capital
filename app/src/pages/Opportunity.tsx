@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, RevealText } from "@/components/Reveal";
+import { ParallaxImage, MaskedImage, StackedImageCard } from "@/components/FarmImage";
+import { farm } from "@/lib/farmImages";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -28,13 +30,51 @@ export default function Opportunity() {
             </span>
           </h1>
 
-          <div className="mt-16 pb-20">
-            <Reveal delay={0.4}>
-              <p className="max-w-2xl text-lg leading-relaxed text-volcanic-900/75">
-                {t.opportunity.intro}
-              </p>
-            </Reveal>
+          <div className="mt-16 grid grid-cols-12 gap-10 pb-20">
+            <div className="col-span-12 md:col-span-7">
+              <Reveal delay={0.4}>
+                <p className="max-w-2xl text-lg leading-relaxed text-volcanic-900/75">
+                  {t.opportunity.intro}
+                </p>
+              </Reveal>
+            </div>
+            <div className="col-span-12 md:col-span-5">
+              <div className="hidden md:block">
+                <StackedImageCard
+                  src={farm(6)}
+                  alt="Indonesian farmland"
+                  rotate={3}
+                  className="ml-auto max-w-[320px]"
+                  index="MARKET / 01"
+                />
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* FULL-BLEED IMAGE */}
+      <section className="relative">
+        <ParallaxImage
+          src={farm(4)}
+          alt="Indonesian agriculture"
+          className="h-[45vh] w-full md:h-[60vh]"
+          amount={90}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(15,26,11,0.25), rgba(15,26,11,0) 40%, rgba(15,26,11,0.55))",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1600px] items-end justify-between px-6 pb-8 text-cream-50 md:px-10 md:pb-12">
+          <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em]">
+            Smallholder fields, NTB
+          </span>
+          <span className="font-serif-italic text-xl md:text-2xl">
+            A market waiting to consolidate.
+          </span>
         </div>
       </section>
 
@@ -93,6 +133,15 @@ export default function Opportunity() {
                   {t.opportunity.whyUs.body}
                 </p>
               </Reveal>
+
+              <div className="mt-12 hidden md:block">
+                <MaskedImage
+                  src={farm(13)}
+                  alt="Field operations"
+                  className="aspect-[5/6] max-w-[380px]"
+                  caption="Local execution, NTB"
+                />
+              </div>
             </div>
 
             <div className="col-span-12 md:col-span-7">

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { SplashScreen } from "@/components/SplashScreen";
@@ -31,17 +32,19 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen bg-cream-50 text-ink">
-        <div className="grain-overlay animate-grain" />
+      <AuthProvider>
+        <div className="relative min-h-screen bg-cream-50 text-ink">
+          <div className="grain-overlay animate-grain" />
 
-        {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
+          {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
 
-        <Navigation />
-        <main className="relative">
-          <AnimatedRoutes />
-        </main>
-        <Footer />
-      </div>
+          <Navigation />
+          <main className="relative">
+            <AnimatedRoutes />
+          </main>
+          <Footer />
+        </div>
+      </AuthProvider>
     </LanguageProvider>
   );
 }

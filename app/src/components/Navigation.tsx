@@ -2,7 +2,10 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { LanguageToggle } from "./LanguageToggle";
+import { AccountBadge } from "./AccountBadge";
+import { AuthModal } from "./AuthModal";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 
@@ -10,8 +13,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Navigation() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -85,8 +90,10 @@ export function Navigation() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             <LanguageToggle />
+            <span className="h-4 w-px bg-volcanic-900/15" aria-hidden />
+            <AccountBadge onSignInClick={() => setAuthOpen(true)} />
             <Link
               to="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-volcanic-900 px-5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-cream-50 transition-all hover:bg-ochre-500 hover:text-volcanic-900"
@@ -137,18 +144,42 @@ export function Navigation() {
                 </motion.div>
               ))}
             </nav>
-            <div className="mt-auto flex items-center justify-between pt-10">
-              <LanguageToggle />
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-volcanic-900 px-5 py-3 text-xs uppercase tracking-[0.16em] text-cream-50"
-              >
-                {t.nav.invest} →
-              </Link>
+            <div className="mt-auto flex flex-col gap-6 pt-10">
+              <div className="hairline-t pt-6">
+                <AccountBadge
+                  onSignInClick={() => {
+                    setOpen(false);
+                    setAuthOpen(true);
+                  }}
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <LanguageToggle />
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-volcanic-900 px-5 py-3 text-xs uppercase tracking-[0.16em] text-cream-50"
+                >
+                  {t.nav.invest} →
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+
+      {user && (
+        <motion.div
+          className="pointer-events-none fixed bottom-6 left-6 z-30 hidden items-center gap-2 rounded-full border border-volcanic-900/15 bg-cream-50/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.18em] text-volcanic-900/70 backdrop-blur md:inline-flex"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.6, ease: EASE }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-ochre-500" />
+          {t.auth.signedInAs} {user.email}
+        </motion.div>
+      )}
     </>
   );
 }

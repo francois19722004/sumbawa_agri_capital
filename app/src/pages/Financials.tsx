@@ -4,6 +4,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, RevealText } from "@/components/Reveal";
 import { ArrowUpRight } from "lucide-react";
+import { MaskedImage, ParallaxImage, FloatingImage } from "@/components/FarmImage";
+import { ImageMarquee } from "@/components/ImageMarquee";
+import { farm } from "@/lib/farmImages";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -41,6 +44,33 @@ export default function Financials() {
         </div>
       </section>
 
+      {/* PARALLAX BANNER */}
+      <section className="relative">
+        <ParallaxImage
+          src={farm(15)}
+          alt="Active fields"
+          className="h-[45vh] w-full md:h-[60vh]"
+          amount={100}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(15,26,11,0.6), rgba(15,26,11,0) 55%)",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1600px] items-end justify-between gap-6 px-6 pb-8 text-cream-50 md:px-10 md:pb-14">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-cream-50/70">
+              N° 03 / Operating land
+            </span>
+            <span className="font-serif-italic text-2xl md:text-4xl">
+              The numbers come from this soil.
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* CASE STUDY */}
       <section className="relative bg-volcanic-900 py-24 text-cream-50 md:py-36">
         <div className="pointer-events-none absolute -right-32 -top-16 h-[50vh] w-[50vh] rounded-full blur-3xl"
@@ -66,6 +96,15 @@ export default function Financials() {
                   with rented land for scale, and operate both under one management team.
                 </p>
               </Reveal>
+
+              <div className="mt-12">
+                <MaskedImage
+                  src={farm(2)}
+                  alt="700 hectare footprint"
+                  className="aspect-[4/3] max-w-[420px]"
+                  caption="500 owned, 200 rented"
+                />
+              </div>
             </div>
 
             <div className="col-span-12 md:col-span-6 md:col-start-7">
@@ -133,6 +172,15 @@ export default function Financials() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* IMAGE MARQUEE */}
+      <section className="relative bg-cream-100 py-10">
+        <ImageMarquee
+          images={[farm(3), farm(7), farm(9), farm(11), farm(14), farm(16), farm(5)]}
+          duration={80}
+          height="h-40 md:h-52"
+        />
       </section>
 
       {/* DISTRIBUTION */}

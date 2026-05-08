@@ -5,6 +5,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, RevealText } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
+import { ImageMarquee } from "@/components/ImageMarquee";
+import {
+  MaskedImage,
+  ParallaxImage,
+  StackedImageCard,
+  FloatingImage,
+} from "@/components/FarmImage";
+import { farm, farmImages } from "@/lib/farmImages";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -33,7 +41,6 @@ export default function Home() {
         ref={heroRef}
         className="relative min-h-[100svh] overflow-hidden pt-28 md:pt-40"
       >
-        {/* decorative background */}
         <div className="pointer-events-none absolute inset-0 radial-cream" />
         <motion.div
           className="pointer-events-none absolute -right-32 top-40 h-[60vh] w-[60vh] rounded-full blur-3xl"
@@ -52,7 +59,6 @@ export default function Home() {
           }}
         />
 
-        {/* grid lines */}
         <div className="pointer-events-none absolute inset-0">
           <div className="mx-auto grid h-full max-w-[1600px] grid-cols-12 gap-0 px-6 md:px-10">
             {Array.from({ length: 12 }).map((_, i) => (
@@ -60,6 +66,37 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        {/* Floating image cards in hero corners */}
+        <motion.div
+          className="pointer-events-none absolute right-[4%] top-[18%] hidden w-[18vw] max-w-[260px] lg:block"
+          initial={{ opacity: 0, y: 60, rotate: 8 }}
+          animate={{ opacity: 1, y: 0, rotate: 6 }}
+          transition={{ delay: 1.1, duration: 1.4, ease: EASE }}
+        >
+          <StackedImageCard
+            src={farm(3)}
+            alt="Farmland in Sumbawa"
+            rotate={6}
+            delay={1.2}
+            index="01 / SBW"
+          />
+        </motion.div>
+
+        <motion.div
+          className="pointer-events-none absolute left-[3%] bottom-[8%] hidden w-[14vw] max-w-[200px] lg:block"
+          initial={{ opacity: 0, y: 80, rotate: -10 }}
+          animate={{ opacity: 1, y: 0, rotate: -7 }}
+          transition={{ delay: 1.4, duration: 1.4, ease: EASE }}
+        >
+          <StackedImageCard
+            src={farm(7)}
+            alt="Rice harvest"
+            rotate={-7}
+            delay={1.5}
+            index="02 / SBW"
+          />
+        </motion.div>
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
@@ -159,6 +196,46 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* FULL-BLEED PARALLAX BANNER */}
+      <section className="relative">
+        <ParallaxImage
+          src={farm(1)}
+          alt="Sumbawa farmland"
+          className="h-[55vh] w-full md:h-[80vh]"
+          amount={120}
+        />
+        <motion.div
+          className="pointer-events-none absolute inset-0 flex items-end"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-15% 0px" }}
+          transition={{ duration: 1.4, ease: EASE }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(15,26,11,0.55), rgba(15,26,11,0) 55%)",
+            }}
+          />
+          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-10 md:px-10 md:pb-16">
+            <div className="flex flex-wrap items-end justify-between gap-6 text-cream-50">
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-cream-50/70">
+                  N° 01 / Sumbawa
+                </span>
+                <span className="font-serif-italic text-2xl md:text-4xl">
+                  Where the harvests already happen.
+                </span>
+              </div>
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-cream-50/60">
+                08°30'S . 117°25'E
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* STATS STRIP */}
       <section className="relative border-y border-volcanic-900/12 bg-cream-100">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
@@ -182,7 +259,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PILLARS */}
+      {/* PILLARS WITH IMAGE */}
       <section className="relative py-24 md:py-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="grid grid-cols-12 gap-8">
@@ -196,6 +273,15 @@ export default function Home() {
                   {t.home.pillars.subtitle}
                 </p>
               </Reveal>
+
+              <div className="mt-12 hidden md:block">
+                <MaskedImage
+                  src={farm(5)}
+                  alt="Rice paddy in Sumbawa"
+                  className="aspect-[4/5] max-w-[420px]"
+                  caption="Owned land, NTB"
+                />
+              </div>
             </div>
 
             <div className="col-span-12 md:col-span-6 md:col-start-7">
@@ -224,12 +310,37 @@ export default function Home() {
                   </Reveal>
                 ))}
               </div>
+
+              <div className="mt-10 grid grid-cols-2 gap-4">
+                <FloatingImage
+                  src={farm(9)}
+                  alt="Crop close-up"
+                  className="aspect-[4/5]"
+                  delay={0.2}
+                />
+                <FloatingImage
+                  src={farm(12)}
+                  alt="Field at golden hour"
+                  className="mt-12 aspect-[4/5]"
+                  delay={0.4}
+                  amplitude={12}
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MARQUEE */}
+      {/* IMAGE MARQUEE */}
+      <section className="relative bg-cream-100 py-12">
+        <ImageMarquee
+          images={[farm(2), farm(4), farm(6), farm(8), farm(10), farm(13), farm(15)]}
+          duration={70}
+          height="h-48 md:h-64"
+        />
+      </section>
+
+      {/* TEXT MARQUEE */}
       <Marquee items={t.home.marquee} />
 
       {/* PROOF */}
@@ -278,6 +389,39 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
+          </div>
+
+          {/* Photo collage */}
+          <div className="mt-24 grid grid-cols-12 gap-4 md:gap-6">
+            <MaskedImage
+              src={farmImages[0]}
+              alt="Farm view"
+              className="col-span-12 aspect-[16/10] md:col-span-7"
+            />
+            <MaskedImage
+              src={farmImages[10]}
+              alt="Crops"
+              className="col-span-6 aspect-[3/4] md:col-span-5"
+              delay={0.15}
+            />
+            <MaskedImage
+              src={farmImages[13]}
+              alt="Workers"
+              className="col-span-6 aspect-[4/5] md:col-span-3"
+              delay={0.3}
+            />
+            <MaskedImage
+              src={farmImages[14]}
+              alt="Land"
+              className="col-span-6 aspect-[4/5] md:col-span-4"
+              delay={0.45}
+            />
+            <MaskedImage
+              src={farmImages[15]}
+              alt="Equipment"
+              className="col-span-12 aspect-[16/9] md:col-span-5"
+              delay={0.6}
+            />
           </div>
         </div>
       </section>

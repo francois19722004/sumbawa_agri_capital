@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, RevealText } from "@/components/Reveal";
+import { StackedImageCard, ParallaxImage } from "@/components/FarmImage";
+import { farm } from "@/lib/farmImages";
 import { Check } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -76,6 +78,16 @@ export default function Contact() {
                   </a>
                 </div>
               </Reveal>
+
+              <div className="mt-14 hidden md:block">
+                <StackedImageCard
+                  src={farm(10)}
+                  alt="Sumbawa farmland"
+                  rotate={-3}
+                  className="max-w-[280px]"
+                  index="03 / SBW"
+                />
+              </div>
             </div>
 
             <div className="col-span-12 md:col-span-5 md:col-start-8">
@@ -140,6 +152,34 @@ export default function Contact() {
               </Reveal>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* CLOSING IMAGE */}
+      <section className="relative">
+        <ParallaxImage
+          src={farm(12)}
+          alt="Sumbawa horizon"
+          className="h-[40vh] w-full md:h-[55vh]"
+          amount={80}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(15,26,11,0.4), rgba(15,26,11,0.1) 40%, rgba(15,26,11,0.5))",
+          }}
+        />
+        <div className="absolute inset-0 mx-auto flex max-w-[1600px] items-center justify-center px-6 text-center md:px-10">
+          <motion.span
+            className="font-serif-italic text-3xl text-cream-50 md:text-5xl"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Soil that already pays.
+          </motion.span>
         </div>
       </section>
     </PageShell>
