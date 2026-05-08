@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { LogOut, ChevronDown } from "lucide-react";
+import { LogOut, ChevronDown, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -140,12 +141,24 @@ export function AccountBadge({
               </div>
             </div>
 
+            <Link
+              to="/dashboard"
+              onClick={() => setOpen(false)}
+              className="mt-1 flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-volcanic-900 transition-colors hover:bg-volcanic-900 hover:text-cream-50"
+            >
+              <LayoutDashboard size={14} />
+              {t.auth.dashboard}
+              <span className="ml-auto text-[0.6rem] uppercase tracking-[0.18em] opacity-50">
+                →
+              </span>
+            </Link>
+
             <button
               onClick={async () => {
                 setOpen(false);
                 await signOut();
               }}
-              className="mt-1 flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-volcanic-900 transition-colors hover:bg-volcanic-900 hover:text-cream-50"
+              className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-volcanic-900 transition-colors hover:bg-volcanic-900 hover:text-cream-50"
             >
               <LogOut size={14} />
               {t.auth.signOut}
