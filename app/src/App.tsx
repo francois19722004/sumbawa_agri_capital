@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Routes, Route, useLocation, Outlet } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { Navigation } from "@/components/Navigation";
@@ -44,40 +43,37 @@ function MarketingLayout() {
   );
 }
 
-function AnimatedRoutes() {
-  const location = useLocation();
+function AppRoutes() {
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route element={<MarketingLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/strategy" element={<Strategy />} />
-          <Route path="/opportunity" element={<Opportunity />} />
-          <Route path="/financials" element={<Financials />} />
-          <Route path="/contact" element={<Contact />} />
-        </Route>
+    <Routes>
+      <Route element={<MarketingLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/strategy" element={<Strategy />} />
+        <Route path="/opportunity" element={<Opportunity />} />
+        <Route path="/financials" element={<Financials />} />
+        <Route path="/contact" element={<Contact />} />
+      </Route>
 
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route index element={<Overview />} />
-          <Route path="performance" element={<Performance />} />
-          <Route path="holdings" element={<Holdings />} />
-          <Route path="distributions" element={<Distributions />} />
-          <Route path="transactions" element={<Transactions />} />
-          <Route path="operations" element={<Operations />} />
-          <Route path="operations/land" element={<OperationsLand />} />
-          <Route path="operations/crops" element={<OperationsCrops />} />
-          <Route path="operations/silo" element={<OperationsSilo />} />
-          <Route path="harvests" element={<Harvests />} />
-          <Route path="storage" element={<StoragePage />} />
-          <Route path="deck" element={<Deck />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="statements" element={<Statements />} />
-          <Route path="notifications" element={<Notifications />} />
-          <Route path="settings" element={<SettingsPage />} />
-          <Route path="support" element={<Support />} />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<Overview />} />
+        <Route path="performance" element={<Performance />} />
+        <Route path="holdings" element={<Holdings />} />
+        <Route path="distributions" element={<Distributions />} />
+        <Route path="transactions" element={<Transactions />} />
+        <Route path="operations" element={<Operations />} />
+        <Route path="operations/land" element={<OperationsLand />} />
+        <Route path="operations/crops" element={<OperationsCrops />} />
+        <Route path="operations/silo" element={<OperationsSilo />} />
+        <Route path="harvests" element={<Harvests />} />
+        <Route path="storage" element={<StoragePage />} />
+        <Route path="deck" element={<Deck />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="statements" element={<Statements />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="support" element={<Support />} />
+      </Route>
+    </Routes>
   );
 }
 
@@ -96,7 +92,7 @@ export default function App() {
             <SplashScreen onDone={() => setSplashDone(true)} />
           )}
 
-          <AnimatedRoutes />
+          <AppRoutes />
         </div>
       </AuthProvider>
     </LanguageProvider>
